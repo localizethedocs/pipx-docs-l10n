@@ -1,0 +1,515 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, pipx contributors
+# This file is distributed under the same license as the pipx package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: pipx 1.19\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 21:23+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/make-packages-compatible.rst:3
+msgid "Make packages compatible"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:7
+msgid "Developing for pipx"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:9
+msgid ""
+"This page shows how to package apps, man pages, and shell completion scripts "
+"so that pipx *exposes* them (makes them available to the user) after:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:12
+msgid "$ pipx install MY_PACKAGE"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:16
+msgid ""
+"``pipx list`` shows what each installed environment exposes. It reports "
+"shell completion scripts from pipx 1.19.0 on."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:18
+msgid "$ pipx list"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:23
+msgid "Package apps"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:25
+msgid ""
+"Declare apps in the ``project.scripts`` table of ``pyproject.toml``, or in "
+"the legacy ``setuptools`` ``entry_points`` equivalents in ``setup.cfg`` or "
+"``setup.py``. pipx also exposes ``gui-scripts`` entry points, which are "
+"useful for GUI applications on Windows (they launch without opening a "
+"console window)."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "pyproject.toml"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:33
+msgid ""
+"[project.scripts]\n"
+"foo = \"my_package.some_module:main_func\"\n"
+"bar = \"other_module:some_func\"\n"
+"\n"
+"[project.gui-scripts]\n"
+"baz = \"my_package_gui:start_func\""
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "setup.cfg"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:44
+msgid ""
+"[options.entry_points]\n"
+"console_scripts =\n"
+"    foo = my_package.some_module:main_func\n"
+"    bar = other_module:some_func\n"
+"gui_scripts =\n"
+"    baz = my_package_gui:start_func"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "setup.py"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:55
+msgid ""
+"setup(\n"
+"    # other arguments here...\n"
+"    entry_points={\n"
+"        \"console_scripts\": [\n"
+"            \"foo = my_package.some_module:main_func\",\n"
+"            \"bar = other_module:some_func\",\n"
+"        ],\n"
+"        \"gui_scripts\": [\n"
+"            \"baz = my_package_gui:start_func\",\n"
+"        ],\n"
+"    },\n"
+")"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:70
+msgid ""
+"Here ``foo``, ``bar``, and ``baz`` become applications that pipx exposes "
+"after installing the package, invoking their corresponding entry point "
+"functions. pipx links or copies the launchers the installer writes into the "
+"environment to ``PIPX_BIN_DIR`` (default: ``~/.local/bin``)."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:94
+msgid "The ``pipx.run`` entry point group"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:96
+msgid ""
+"When a user runs ``pipx run PACKAGE``, pipx looks for a console script "
+"matching the package name. If the package name and script name differ, the "
+"user has to write ``pipx run --spec PACKAGE SCRIPT``, which is less "
+"convenient."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:99
+msgid ""
+"Package authors can declare a ``pipx.run`` entry point group to tell pipx "
+"which function to invoke for ``pipx run``. This entry point takes priority "
+"over console scripts when present."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:106
+msgid ""
+"[project.entry-points.\"pipx.run\"]\n"
+"my-package = \"my_package.cli:main\""
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:113
+msgid ""
+"[options.entry_points]\n"
+"pipx.run =\n"
+"    my-package = my_package.cli:main"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:119
+msgid ""
+"With this declaration, ``pipx run my-package`` invokes "
+"``my_package.cli:main`` even if no console script named ``my-package`` "
+"exists. The `build <https://github.com/pypa/build>`__ package uses this "
+"pattern so that ``pipx run build`` works even though ``build`` names its "
+"console script ``pyproject-build``."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:125
+msgid ""
+"The uv backend hands ``pipx run build`` to ``uv tool run``, which reads "
+"console scripts only, so this needs ``--backend pip`` there (see :doc:`use-"
+"uv-backend`)."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:128
+msgid ""
+"Read more about entry points in the `setuptools quickstart <https://"
+"setuptools.pypa.io/en/latest/userguide/quickstart.html#entry-points-and-"
+"automatic-script-creation>`__."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:132
+msgid "Manual pages and shell completions"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:134
+msgid ""
+"pipx also exposes the ``man`` pages and shell completion scripts of a "
+"package (completion scripts from pipx 1.16.0 on), for ``man`` and the shells "
+"of UNIX-like systems. Ship them as *data files*, which the installer places "
+"under ``share/`` in the package's virtual environment. pipx then links or "
+"copies them into ``PIPX_MAN_DIR`` (default: ``~/.local/share/man``), where "
+"``man`` finds them, and ``PIPX_COMPLETION_DIR`` (default: ``~/.local/"
+"share``), where the shell loads them."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:144
+msgid "Shipped by the package"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:145
+msgid "Exposed to"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:146
+msgid "Used by"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:147
+msgid "``share/man/man1/`` to ``share/man/man9/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:148
+msgid "``~/.local/share/man/man1/`` to ``~/.local/share/man/man9/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:149
+msgid "man"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:150
+msgid "``share/bash-completion/completions/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:151
+msgid "``~/.local/share/bash-completion/completions/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:152
+msgid "bash"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:153
+msgid "``share/fish/vendor_completions.d/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:154
+msgid "``~/.local/share/fish/vendor_completions.d/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:155
+msgid "fish"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:156
+msgid "``share/zsh/site-functions/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:157
+msgid "``~/.local/share/zsh/site-functions/``"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:158
+msgid "zsh"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:162
+msgid ""
+"zsh loads the completion scripts only after the user adds the directory to "
+"``fpath`` in ``~/.zshrc`` (see :doc:`shell-completions`)."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:165
+msgid ""
+"A wheel carries data files in its ``{distribution}-{version}.data/data/`` "
+"directory, as defined by the `wheel distribution format <https://"
+"packaging.python.org/en/latest/specifications/binary-distribution-format/"
+"#the-data-directory>`__, and the installer copies them to the root of the "
+"environment. The examples below configure several *build backends* to put "
+"the files there. Each assumes the project's build step writes the data files "
+"into a ``generated`` directory laid out the way they land in the environment:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:172
+msgid ""
+"generated/\n"
+"└── share/\n"
+"    ├── man/man1/myapp.1\n"
+"    ├── bash-completion/completions/myapp\n"
+"    ├── fish/vendor_completions.d/myapp.fish\n"
+"    └── zsh/site-functions/_myapp"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:181
+msgid ""
+"setuptools and hatchling map each source to a destination you name, so they "
+"work with any layout. pdm-backend and uv_build reproduce the source tree "
+"inside the environment, so they need this one."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "setuptools"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:188
+msgid ""
+"# pyproject.toml\n"
+"[tool.setuptools.data-files]\n"
+"\"share/man/man1\" = [\"generated/share/man/man1/*\"]\n"
+"\"share/bash-completion/completions\" = [\"generated/share/bash-completion/"
+"completions/*\"]\n"
+"\"share/fish/vendor_completions.d\" = [\"generated/share/fish/"
+"vendor_completions.d/*\"]\n"
+"\"share/zsh/site-functions\" = [\"generated/share/zsh/site-functions/*\"]"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:197
+msgid ""
+"# setup.cfg\n"
+"[options.data_files]\n"
+"share/man/man1 = generated/share/man/man1/*\n"
+"share/bash-completion/completions = generated/share/bash-completion/"
+"completions/*\n"
+"share/fish/vendor_completions.d = generated/share/fish/vendor_completions.d/"
+"*\n"
+"share/zsh/site-functions = generated/share/zsh/site-functions/*"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:206
+msgid ""
+"# setup.py\n"
+"setup(\n"
+"    data_files=[\n"
+"        (\"share/man/man1\", [\"generated/share/man/man1/myapp.1\"]),\n"
+"        (\"share/bash-completion/completions\", [\"generated/share/bash-"
+"completion/completions/myapp\"]),\n"
+"        (\"share/fish/vendor_completions.d\", [\"generated/share/fish/"
+"vendor_completions.d/myapp.fish\"]),\n"
+"        (\"share/zsh/site-functions\", [\"generated/share/zsh/site-functions/"
+"_myapp\"]),\n"
+"    ],\n"
+")"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:220
+msgid ""
+"``setuptools`` needs one entry per destination directory, and no entry can "
+"map the whole ``share`` tree. ``pyproject.toml`` and ``setup.cfg`` entries "
+"accept globs; ``setup.py`` lists every file. Keep the sources out of "
+"``build``: setuptools leaves its build directory out of the sdist, so a "
+"wheel built from the sdist would miss them. The `setuptools documentation "
+"<https://setuptools.pypa.io/en/latest/userguide/"
+"pyproject_config.html#setuptools-specific-configuration>`__ calls the ``data-"
+"files`` keyword \"discouraged\", but it has no alternative for files "
+"installed outside the package tree."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "pdm-backend"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:230
+msgid ""
+"# pyproject.toml\n"
+"[tool.pdm.build]\n"
+"source-includes = [\"generated/share\"]\n"
+"\n"
+"[tool.pdm.build.wheel-data]\n"
+"data = [\n"
+"  { path = \"generated/share/**/*\", relative-to = \"generated/\" },\n"
+"]"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:243
+msgid ""
+"Each file keeps its path below ``relative-to``, so the source tree must "
+"mirror the installed layout. Each ``path`` is a file or a glob of files; a "
+"bare directory matches nothing. Keep ``relative-to`` on every entry, since "
+"without it the files land flat in the environment root, where pipx does not "
+"look. See `PDM-Backend - Wheel data files <https://backend.pdm-project.org/"
+"build_config/#wheel-data-files>`__."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "uv_build"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:250
+msgid ""
+"# pyproject.toml\n"
+"[tool.uv.build-backend]\n"
+"data = { data = \"generated\" }"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:258
+msgid ""
+"``uv_build`` takes the directory *whose contents* it ships, ``generated`` "
+"here, so the ``share`` subtree lands in the environment. See:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:261
+msgid ""
+"`The uv build backend - file inclusion and exclusion <https://docs.astral.sh/"
+"uv/concepts/build-backend/#file-inclusion-and-exclusion>`__"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:263
+msgid ""
+"`The uv build backend - the \"data\" setting <https://docs.astral.sh/uv/"
+"reference/settings/#build-backend_data>`__"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:0
+msgid "hatchling"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:268
+msgid ""
+"# pyproject.toml\n"
+"# generated files are usually in .gitignore, which would leave them out of "
+"the sdist\n"
+"[tool.hatch.build.targets.sdist]\n"
+"artifacts = [\"generated/share\"]\n"
+"\n"
+"[tool.hatch.build.targets.wheel.shared-data]\n"
+"\"generated/share\" = \"share\""
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:280
+msgid "``hatchling`` can also map each file to its own destination. See:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:282
+msgid ""
+"`hatch - Build configuration <https://hatch.pypa.io/latest/config/build/>`__"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:283
+msgid ""
+"`hatch - Wheel builder <https://hatch.pypa.io/latest/plugins/builder/wheel/"
+">`__"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:287
+msgid ""
+"``poetry-core``, the build backend of `Poetry <https://python-"
+"poetry.org>`__, does not ship data files (see `python-poetry/poetry#8867 "
+"<https://github.com/python-poetry/poetry/issues/8867>`__), so a Poetry "
+"project can expose apps through ``project.scripts`` but not man pages or "
+"completion scripts. To ship those, select another backend, such as "
+"``hatchling``, in the `build-system table <https://python-poetry.org/docs/"
+"pyproject/#poetry-and-pep-517>`__."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:294
+msgid "Detect a pipx installation"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:296
+msgid ""
+"pipx records the environment name in ``pipx_metadata.json`` for packages "
+"installed with ``pipx install``. Package code can read this name when it "
+"needs to give pipx-specific recovery instructions:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:299
+msgid ""
+"import json\n"
+"import sys\n"
+"from pathlib import Path\n"
+"\n"
+"\n"
+"def pipx_environment() -> str | None:\n"
+"    try:\n"
+"        metadata = json.loads((Path(sys.prefix) / "
+"\"pipx_metadata.json\").read_text(encoding=\"utf-8\"))\n"
+"    except (json.JSONDecodeError, OSError):\n"
+"        return None\n"
+"    environment = metadata.get(\"environment\") if isinstance(metadata, "
+"dict) else None\n"
+"    return environment if isinstance(environment, str) else None"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:314
+msgid ""
+"Use the returned name as the target for commands such as ``pipx inject "
+"ENVIRONMENT 'mytool[feature]'``. pipx records the extra on the main package, "
+"so reinstalling the environment retains it."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:317
+msgid ""
+"``pipx run`` may create internal metadata without setting ``environment``, "
+"so check the field value. Treat other keys as internal pipx state that may "
+"change between versions (see :doc:`../reference/metadata`). If the function "
+"returns ``None``, show the package's usual installer-neutral advice."
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:322
+msgid "Check the package"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:324
+msgid ""
+"Build the sdist and then a wheel from it, the way installers build from "
+"source, and list the wheel's data files. Clear ``dist`` first so the glob "
+"matches only the new wheel:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:327
+msgid ""
+"$ rm -rf dist\n"
+"$ pipx run --spec build pyproject-build\n"
+"$ python -m zipfile -l dist/*.whl"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:333
+msgid ""
+"Every man page and completion script should appear under ``myapp-0.1.data/"
+"data/share/``. A file missing there, or sitting directly under ``data/``, "
+"means the backend configuration dropped or flattened it. Then install the "
+"wheel, replacing any earlier install of the package:"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:337
+msgid ""
+"$ pipx install --force dist/*.whl\n"
+"$ pipx list\n"
+"$ man myapp"
+msgstr ""
+
+#: ../../../how-to/make-packages-compatible.rst:343
+msgid ""
+"``pipx install`` names the exposed apps and man pages, ``pipx list`` shows "
+"the completion scripts, and ``man myapp`` opens ``myapp.1``."
+msgstr ""
