@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: pipx 0.1\n"
+"Project-Id-Version: pipx 1.19\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 16:51+0000\n"
+"POT-Creation-Date: 2026-12-07 22:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,51 +31,60 @@ msgid "List apps"
 msgstr ""
 
 #: ../../../how-to/manage-installed-apps.rst:11
-#: ../../../how-to/manage-installed-apps.rst:99
-#: ../../../how-to/manage-installed-apps.rst:145
+#: ../../../how-to/manage-installed-apps.rst:112
+#: ../../../how-to/manage-installed-apps.rst:163
 msgid "$ pipx list"
 msgstr ""
 
 #: ../../../how-to/manage-installed-apps.rst:15
 msgid ""
-"The output shows each package version, its apps, and the environment paths. "
-"Narrow or reshape it:"
-msgstr ""
-
-#: ../../../how-to/manage-installed-apps.rst:17
-msgid "``pipx list --short`` prints package names and versions only."
+"The output shows each package version, its apps, manual pages, shell "
+"completions, and the environment paths. Narrow or reshape it:"
 msgstr ""
 
 #: ../../../how-to/manage-installed-apps.rst:18
+msgid ""
+"``pipx list --short`` prints environment names and package versions. Names "
+"include any suffix, such as ``black@22``."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:19
 msgid ""
 "``pipx list --include-injected`` also lists packages injected into each "
 "environment."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:19
+#: ../../../how-to/manage-installed-apps.rst:20
 msgid "``pipx list --outdated`` lists environments with an available upgrade."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:20
+#: ../../../how-to/manage-installed-apps.rst:21
 msgid "``pipx list --pinned`` lists pinned environments only."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:24
+#: ../../../how-to/manage-installed-apps.rst:25
 msgid "Upgrade one"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:26
+#: ../../../how-to/manage-installed-apps.rst:27
 msgid "$ pipx upgrade black"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:30
+#: ../../../how-to/manage-installed-apps.rst:31
+msgid ""
+"To pick a version for one upgrade, include a constraint such as ``pipx "
+"upgrade 'black<26'``. Use ``pipx pin`` to keep the installed version on "
+"later runs."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:34
 msgid ""
 "Add ``--include-injected`` to upgrade injected packages alongside the main "
 "app. Pass ``--install`` to install the package spec when it is missing "
 "rather than error."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:33
+#: ../../../how-to/manage-installed-apps.rst:37
 msgid ""
 "pipx exposes any apps, manual pages, and shell completions the new version "
 "adds, and removes the ones it no longer ships, so ``pipx list`` and "
@@ -83,52 +92,60 @@ msgid ""
 "install --upgrade`` do the same."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:37
-#: ../../../how-to/manage-installed-apps.rst:65
-#: ../../../how-to/manage-installed-apps.rst:81
-#: ../../../how-to/manage-installed-apps.rst:97
-#: ../../../how-to/manage-installed-apps.rst:117
-#: ../../../how-to/manage-installed-apps.rst:143
+#: ../../../how-to/manage-installed-apps.rst:41
+msgid ""
+"When you name the main package in a ``pipx runpip VENV install --upgrade "
+"PACKAGE`` command, pipx removes exposed launchers for commands the new "
+"release dropped."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:44
+#: ../../../how-to/manage-installed-apps.rst:78
+#: ../../../how-to/manage-installed-apps.rst:94
+#: ../../../how-to/manage-installed-apps.rst:110
+#: ../../../how-to/manage-installed-apps.rst:130
+#: ../../../how-to/manage-installed-apps.rst:161
 msgid "Verify:"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:39
-#: ../../../how-to/manage-installed-apps.rst:83
-#: ../../../how-to/manage-installed-apps.rst:119
+#: ../../../how-to/manage-installed-apps.rst:46
+#: ../../../how-to/manage-installed-apps.rst:96
+#: ../../../how-to/manage-installed-apps.rst:132
 msgid "$ pipx list --short"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:45
+#: ../../../how-to/manage-installed-apps.rst:52
 msgid "Upgrade all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:47
+#: ../../../how-to/manage-installed-apps.rst:54
 msgid "$ pipx upgrade-all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:51
+#: ../../../how-to/manage-installed-apps.rst:58
 msgid ""
 "Use ``--skip PKG ...`` to leave named environments untouched, and ``--"
-"include-injected`` to include injected packages. Pinned environments are "
-"skipped; see :doc:`pin-packages`."
+"include-injected`` to include injected packages. pipx skips pinned "
+"environments; see :doc:`pin-packages`."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:54
+#: ../../../how-to/manage-installed-apps.rst:61
 msgid ""
 "pipx upgrades up to eight environments at once and prints their output in "
 "environment order, as a one-at-a-time run would. An app, manual page, or "
 "completion that several environments expose ends up with the same "
 "environment as in a one-at-a-time run. A failed environment does not stop "
-"the others. pip and uv cannot prompt for input, such as index credentials, "
-"during any pipx command other than ``pipx runpip``. Pass ``--verbose`` to "
-"upgrade them one at a time."
+"the others. `pip <https://pip.pypa.io/>`__ and `uv <https://github.com/"
+"astral-sh/uv>`__ cannot prompt for input, such as index credentials, during "
+"any pipx command other than ``pipx runpip``. Pass ``--verbose`` to upgrade "
+"them one at a time."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:59
+#: ../../../how-to/manage-installed-apps.rst:67
 msgid ""
-"Ctrl-C, ``SIGTERM`` or ``SIGHUP`` stops pipx from starting more upgrades, "
-"and pipx finishes the ones already in progress before it exits, since an "
-"upgrade cut short leaves an environment with a mix of old and new files. "
+"Ctrl-C, ``SIGTERM``, ``SIGHUP`` or ``SIGQUIT`` stops pipx from starting more "
+"upgrades. pipx finishes those already in progress before it exits, since an "
+"interrupted upgrade can leave old and new files in the same environment. "
 "Press Ctrl-C again to stop those too. pipx then reports each environment it "
 "stopped mid-upgrade, ``pipx list`` flags it, and the next ``pipx upgrade-"
 "all``, ``pipx upgrade`` or ``pipx reinstall`` of it reinstalls it from its "
@@ -136,94 +153,116 @@ msgid ""
 "upgrade."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:67
+#: ../../../how-to/manage-installed-apps.rst:73
+msgid ""
+"When an upgrade rebuilds an interrupted environment, it applies the "
+"upgrade's index and cooldown settings to the main package. Add ``--include-"
+"injected`` to apply them to unpinned injected packages. A locked environment "
+"rebuilds from its recorded lock file. If reinjection changes the main "
+"package version selected with the new settings, pipx restores the previous "
+"environment and reports the conflict."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:80
 msgid "$ pipx list --outdated"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:73
+#: ../../../how-to/manage-installed-apps.rst:86
 msgid "Uninstall one"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:75
+#: ../../../how-to/manage-installed-apps.rst:88
 msgid "$ pipx uninstall black"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:79
+#: ../../../how-to/manage-installed-apps.rst:92
 msgid ""
 "pipx deletes the environment and unlinks its apps, manual pages, and shell "
 "completions."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:89
+#: ../../../how-to/manage-installed-apps.rst:102
 msgid "Uninstall all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:91
+#: ../../../how-to/manage-installed-apps.rst:104
 msgid "$ pipx uninstall-all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:95
+#: ../../../how-to/manage-installed-apps.rst:108
 msgid ""
 "Record what you have first with ``pipx list --short`` if you plan to "
 "reinstall later."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:105
+#: ../../../how-to/manage-installed-apps.rst:118
 msgid "Reinstall one"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:107
+#: ../../../how-to/manage-installed-apps.rst:120
 msgid ""
 "Rebuild an environment from its recorded metadata, keeping the same options "
 "as the original install. Reach for it after a Python upgrade or to repair a "
 "broken environment."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:110
+#: ../../../how-to/manage-installed-apps.rst:123
 msgid "$ pipx reinstall black"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:114
+#: ../../../how-to/manage-installed-apps.rst:127
 msgid ""
 "Pass ``--python`` to rebuild under another interpreter. ``pipx install --"
 "force`` keeps the environment's interpreter and ignores ``--python``."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:125
+#: ../../../how-to/manage-installed-apps.rst:138
 msgid "Reinstall all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:127
+#: ../../../how-to/manage-installed-apps.rst:140
 msgid "$ pipx reinstall-all"
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:131
+#: ../../../how-to/manage-installed-apps.rst:144
 msgid ""
-"Common after installing a new Python version so every app moves to it. Use "
+"Run it after installing a new Python version so every app moves to it. Use "
 "``--python`` to target a specific interpreter and ``--skip PKG ...`` to "
 "exclude environments."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:134
+#: ../../../how-to/manage-installed-apps.rst:147
+msgid ""
+"If a legacy environment would rebuild under a name another environment "
+"already uses, pipx reports the collision and leaves the legacy environment "
+"at its current path."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:150
 msgid ""
 "pipx rebuilds up to eight environments at once (fewer on machines with fewer "
 "CPUs) and holds back the output of each until the ones before it finish, so "
-"it reads the same as a one-at-a-time run. An app, manual page, or completion "
-"that several environments expose ends up with the same environment as in a "
-"one-at-a-time run. A failed environment does not stop the others. pip and uv "
-"cannot prompt for input, such as index credentials, during any pipx command "
-"other than ``pipx runpip``. Pass ``--verbose`` to rebuild them one at a time "
-"and watch the pip or uv output as it happens."
+"it reads the same as a one-at-a-time run. Resources that several "
+"environments expose, failed environments and credential prompts work as "
+"described for ``upgrade-all`` above. Pass ``--verbose`` to rebuild them one "
+"at a time and watch the pip or uv output as it happens."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:140
+#: ../../../how-to/manage-installed-apps.rst:155
 msgid ""
-"Ctrl-C, ``SIGTERM`` or ``SIGHUP`` stops the rebuilds in progress and "
-"restores each of those environments from its backup; the environments "
-"already rebuilt keep their new build."
+"Ctrl-C, ``SIGTERM``, ``SIGHUP`` or ``SIGQUIT`` stops the rebuilds in "
+"progress and restores each of those environments from its backup. "
+"Environments that finished rebuilding keep their new build."
 msgstr ""
 
-#: ../../../how-to/manage-installed-apps.rst:151
+#: ../../../how-to/manage-installed-apps.rst:158
+msgid ""
+"After an abrupt stop, run ``pipx reinstall PACKAGE`` or ``pipx reinstall-"
+"all`` to recover the backup and finish rebuilding. The backup retains the "
+"injected packages, their pins and their recorded indexes."
+msgstr ""
+
+#: ../../../how-to/manage-installed-apps.rst:169
 msgid ""
 "To check environments without changing them, or to repair only the broken "
 "ones, see :ref:`repair-environments`."
