@@ -1,0 +1,16 @@
+# pipx
+
+> Install and Run Python Applications in Isolated Environments
+
+2026, pipx contributors
+
+## Pages in this subsection
+
+- [教學課程](index.html.md): Step-by-step lessons that take you from zero to productive with pipx. Start at the top if you are ne...
+- [Getting started](getting-started.html.md): This tutorial covers the core pipx workflow: install an application, run it, upgrade it, and remove ...
+- [安裝應用程式](install-applications.html.md): Getting started walked through the install → list → run → uninstall cycle with the toy
+- [執行應用程式](run-applications.html.md): pipx run downloads and runs a Python application in a one-time, temporary environment, then leaves y...
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.
