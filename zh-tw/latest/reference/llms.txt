@@ -1,0 +1,20 @@
+# pipx
+
+> Install and Run Python Applications in Isolated Environments
+
+2026, pipx contributors
+
+## Pages in this subsection
+
+- [Reference](index.html.md): Technical reference for pipx: the command-line interface, environment variables, exit codes, machine...
+- [CLI reference](cli.html.md): &#42; -h, --help - show this help message and exit
+- [環境變數](environment-variables.html.md): pipx has no user configuration file. Every setting is an environment variable, all of them optional....
+- [退出碼](exit-codes.html.md): pipx returns 0 on success and 1 on failure. run, runpip, and exec exit with the code of the app or
+- [JSON 輸出](json-output.html.md): Most pipx commands accept --output json to print a single machine-readable result envelope on stdout...
+- [On-disk metadata](metadata.html.md): pipx has no user configuration file. It is configured only through environment variables. The only p...
+- [Examples](examples.html.md): Copy-paste command examples. For every flag see the CLI reference. For step-by-step narratives, foll...
+- [Programs to try](programs-to-try.html.md): Applications worth trying with pipx run, which fetches the package into a temporary environment and ...
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

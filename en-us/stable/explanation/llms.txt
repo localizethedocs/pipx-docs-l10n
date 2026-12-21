@@ -1,0 +1,17 @@
+# pipx
+
+> Install and Run Python Applications in Isolated Environments
+
+2026, pipx contributors
+
+## Pages in this subsection
+
+- [Explanation](index.html.md): Design rationale and background. Read these to understand why pipx works the way it does.
+- [How pipx works](how-pipx-works.html.md): This page describes the pip backend model, where a shared pip environment backs every managed venv t...
+- [Project scope](scope.html.md): pipx installs and runs Python applications. It manages the isolated environments that support those ...
+- [Comparisons](comparisons.html.md): - pip is a general Python package installer. It can install libraries or CLI applications with entry...
+- [Making packages compatible](making-packages-compatible.html.md): If you are a developer and want users to be able to run
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.
