@@ -1,0 +1,30 @@
+# pipx
+
+> Install and Run Python Applications in Isolated Environments
+
+2026, pipx contributors
+
+## Pages in this subsection
+
+- [How-to guides](index.html.md): Task recipes for pipx. Each guide states a goal, walks through the steps, and ends with a check that...
+- [Install pipx](install-pipx.html.md): Get pipx onto your system and add its app directory to your PATH.
+- [Upgrade pipx](upgrade-pipx.html.md): Move pipx itself to the latest release. Pick the method that matches how you installed it.
+- [Manage installed apps](manage-installed-apps.html.md): List, upgrade, and remove the apps pipx manages, then confirm each change.
+- [Run scripts](run-scripts.html.md): Run an app or a script in a temporary environment with pipx run, without installing it first. pipx d...
+- [Inject packages](inject-packages.html.md): Add extra packages into an existing pipx-managed environment with pipx inject.
+- [Pin packages](pin-packages.html.md): Hold an installation at its current version so upgrades skip it until you unpin.
+- [Expose apps](expose-apps.html.md): Control which apps, manual pages, and shell completions an environment links onto your PATH, without...
+- [Tool manifest](tool-manifest.html.md): Declare a set of pipx tools in one file and install, upgrade, or prune them as a unit with pipx mani...
+- [Configure paths](configure-paths.html.md): Choose where pipx stores environments, apps, manual pages, and shell completions, and how it install...
+- [Shell completions](shell-completions.html.md): Enable tab completion for pipx and for the apps it installs.
+- [Move installation](move-installation.html.md): Relocate your pipx directory to a new location and rebuild the environments there.
+- [Standalone Python](standalone-python.html.md): Install an app under a Python interpreter downloaded from python-build-standalone instead of the sys...
+- [Dependency cooldown](dependency-cooldown.html.md): Skip index artifacts uploaded in the last few days, so a compromised or broken release has time to b...
+- [Use a private index](use-private-index.html.md): Install from a private index, behind a proxy, or offline by forwarding index options to the backend.
+- [Use the uv backend](use-uv-backend.html.md): Make pipx use uv to create virtual environments and install packages in place of
+- [Use with pre-commit](use-with-pre-commit.html.md): Run a pipx app as a pre-commit hook. This is useful for apps that work with pipx run
+- [Troubleshoot](troubleshoot.html.md): Diagnose and fix common pipx problems, from wrong package versions to broken environments.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

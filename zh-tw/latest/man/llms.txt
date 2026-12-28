@@ -1,0 +1,13 @@
+# pipx
+
+> Install and Run Python Applications in Isolated Environments
+
+2026, pipx contributors
+
+## Pages in this subsection
+
+- [pipx](pipx.1.html.md): &#42; Manual section:
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.
